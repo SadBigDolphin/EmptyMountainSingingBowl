@@ -2,6 +2,10 @@
 
 Melancholy Dolphin · v0.2.0 · Windows x64 · VST3 / Standalone
 
+**[下载 Windows x64 安装包（MSI）](https://github.com/SadBigDolphin/EmptyMountainSingingBowl/releases/download/v0.2.0/EmptyMountain-0.2.0-Windows-x64.msi)** · [免安装版（ZIP）](https://github.com/SadBigDolphin/EmptyMountainSingingBowl/releases/download/v0.2.0/EmptyMountain-0.2.0-Windows-x64.zip) · [版本说明与校验文件](https://github.com/SadBigDolphin/EmptyMountainSingingBowl/releases/tag/v0.2.0)
+
+推荐使用 MSI，可选择安装 VST3 插件、独立版或两者。使用 ZIP 时，请先完整解压。
+
 空山颂钵是一款支持 16 复音的立体声乐器。轻敲钵口，高频先退去，低音在余韵中缓慢起伏。按住琴键摩擦钵口，声音会从细微的接触声逐渐长成持续的共鸣。每个音符最多由七对振动模态实时合成，无需加载采样库。
 
 ![空山颂钵主界面，中央为可演奏的颂钵，下方为标准音旋钮和四个八度的键盘](generator_plugins/EmptyMountain/Media/EmptyMountain.png)
@@ -16,10 +20,10 @@ Melancholy Dolphin · v0.2.0 · Windows x64 · VST3 / Standalone
 
 ## 开始演奏
 
-从源码构建后，在 `build/generator_plugins/EmptyMountain/EmptyMountain_artefacts/Release/` 下找到两种版本。
+使用 MSI 安装后，可从开始菜单打开独立版，或在 FL Studio 中重新扫描 VST3。使用 ZIP 时，请按下方说明操作。
 
-- **独立版**　运行 `Standalone/Empty Mountain Singing Bowl.exe`。点击中央颂钵演奏 A3（MIDI 57），越靠近钵口力度越大。也可以在屏幕键盘上点击或拖动，越靠近琴键下缘力度越大。
-- **FL Studio**　将 `VST3/Empty Mountain Singing Bowl.vst3` 整个文件夹复制到 `C:\Program Files\Common Files\VST3\`，在 Manage plugins 中扫描，然后从 Channel Rack 添加乐器。插件键盘以 MIDI 60 为 C4，宿主的八度编号可能不同。
+- **独立版**　运行 `Empty Mountain Singing Bowl.exe`。点击中央颂钵演奏 A3（MIDI 57），越靠近钵口力度越大。也可以在屏幕键盘上点击或拖动，越靠近琴键下缘力度越大。
+- **FL Studio**　手动安装时，将 `Empty Mountain Singing Bowl.vst3` 整个文件夹复制到 `C:\Program Files\Common Files\VST3\`，在 Manage plugins 中扫描，然后从 Channel Rack 添加乐器。插件键盘以 MIDI 60 为 C4，宿主的八度编号可能不同。
 
 在 **Body** 中选择青铜钵 Bronze、水晶钵 Crystal 或古钵 Ancient。Bronze 采用实测金属钵的模态频率比例，另外两种音色在此基础上改变了泛音分布与拍频。
 
@@ -58,6 +62,8 @@ Melancholy Dolphin · v0.2.0 · Windows x64 · VST3 / Standalone
 cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -DEMPTY_MOUNTAIN_HOST=ON
 cmake --build build --config Release --target EmptyMountain_VST3 EmptyMountain_Standalone --parallel 1 -- /nr:false
 ```
+
+构建产物位于 `build/generator_plugins/EmptyMountain/EmptyMountain_artefacts/Release/` 下的 `Standalone/` 和 `VST3/` 目录。
 
 ### 运行测试
 
